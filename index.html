@@ -64,35 +64,73 @@
                 <span class="ml-2">↗</span>
             </a>
 
-            <!-- Mobile Dropdown -->
-            <details class="group relative md:hidden">
 
-                <summary
-                    class="flex cursor-pointer list-none items-center justify-center rounded-lg border border-white/15 px-3 py-2 text-sm font-medium text-white hover:bg-white/10">
-                    Menu
-                </summary>
+            <!-- Mobile Actions -->
+            <div class="flex items-center gap-2">
 
-                <div
-                    class="absolute right-0 top-full mt-3 flex w-48 flex-col gap-1 rounded-xl border border-white/10 bg-slate-900 p-2 shadow-2xl">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" type="button"
+                    class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 active:scale-95"
+                    aria-label="Switch color theme">
+                    <span class="relative flex h-5 w-5 items-center justify-center">
+                        <!-- Sun Icon -->
+                        <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="absolute h-5 w-5 text-amber-400 transition-all duration-500 ease-out scale-100 opacity-100 rotate-0">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path>
+                            <path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path>
+                            <path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path>
+                            <path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path>
+                            <path d="m19.07 4.93-1.41 1.41"></path>
+                        </svg>
 
-                    <a href="#hero"
-                        class="rounded-lg px-4 py-3 text-slate-200 hover:bg-blue-600 hover:text-white transition">
-                        Home
-                    </a>
+                        <!-- Moon Icon -->
+                        <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="absolute h-5 w-5 text-slate-700 transition-all duration-500 ease-out scale-0 opacity-0 -rotate-90">
+                            <path d="M12 3a6 6 0 1 0 9 9 9 9 0 1 1-9-9z"></path>
+                        </svg>
+                    </span>
+                </button>
 
-                    <a href="#features"
-                        class="rounded-lg px-4 py-3 text-slate-200 hover:bg-blue-600 hover:text-white transition">
-                        Features
-                    </a>
+                <!-- Mobile Menu -->
+                <details id="mobileMenu" class="group relative md:hidden">
+                    <summary
+                        class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-white/10">
+                        <span>Menu</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </summary>
 
-                    <a href="#contact"
-                        class="rounded-lg px-4 py-3 text-slate-200 hover:bg-blue-600 hover:text-white transition">
-                        Contact
-                    </a>
+                    <div id="mobileMenuPanel"
+                        class="absolute right-0 top-full z-50 mt-3 w-56 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/95 p-2 shadow-[0_20px_60px_rgba(15,23,42,0.45)] backdrop-blur-xl">
+                        <a href="#hero"
+                            class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-all duration-200 hover:bg-blue-600 hover:text-white">
+                            <span>Home</span>
+                            <span>↗</span>
+                        </a>
 
-                </div>
+                        <a href="#features"
+                            class="mt-1 flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-all duration-200 hover:bg-blue-600 hover:text-white">
+                            <span>Features</span>
+                            <span>↗</span>
+                        </a>
 
-            </details>
+                        <a href="#contact"
+                            class="mt-1 flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-all duration-200 hover:bg-blue-600 hover:text-white">
+                            <span>Contact</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </details>
+
+            </div>
 
         </nav>
     </header>
@@ -758,7 +796,7 @@
 
 
     </main>
-
+    <script src="./script.js"></script>
 </body>
 
 
