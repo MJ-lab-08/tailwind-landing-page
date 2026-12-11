@@ -168,7 +168,11 @@ contactForm.addEventListener("submit", (event) => {
         const newContact = {
             name: nameValue,
             email: emailValue,
-            message: messageValue
+            message: messageValue,
+
+
+            // Save submission date and time
+            createdAt: new Date().toISOString()
         };
 
         const contacts = JSON.parse(

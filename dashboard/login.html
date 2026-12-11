@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>DigitalFuture | Admin Login</title>
+
+    <link rel="stylesheet" href="login.css">
+
+</head>
+
+<body>
+
+    <!-- Theme toggle -->
+
+    <button id="loginThemeToggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch theme">
+        ☀
+    </button>
+
+
+    <!-- Login container -->
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <!-- Brand logo -->
+
+            <div class="brand">
+
+                <span class="brand-icon">D</span>
+
+                <h2>Digital<span>Future</span></h2>
+
+            </div>
+
+
+            <div class="login-heading">
+
+                <span class="eyebrow">ADMIN WORKSPACE</span>
+
+                <h1>Welcome Back</h1>
+
+                <p>Sign in to manage your digital workspace.</p>
+
+            </div>
+
+
+            <!-- Login form -->
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            id="showPassword"
+                            type="button"
+                            aria-label="Show password">
+
+                            Show
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Error message -->
+
+                <p id="loginError"
+                    class="error-message"
+                    role="alert"></p>
+
+
+                <button type="submit" class="login-button">
+
+                    Sign In →
+
+                </button>
+
+            </form>
+
+
+            <div class="login-footer">
+
+                <a href="../index.html">
+                    ← Back to website
+                </a>
+
+            </div>
+
+        </section>
+
+        <p class="copyright">
+
+            DigitalFuture — Admin Workspace
+
+        </p>
+
+    </main>
+
+    <script src="auth.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,337 @@
+/* ========================================
+   THEME VARIABLES
+======================================== */
+
+:root {
+    --background: #020617;
+    --surface: #0f172a;
+    --input: #080f20;
+    --border: #263449;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --cyan: #22d3ee;
+    --danger: #f87171;
+}
+
+
+/* Light mode */
+
+body.light-mode {
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --input: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --cyan: #0891b2;
+    --danger: #dc2626;
+}
+
+
+/* ========================================
+   GLOBAL STYLING
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #2563eb18,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            #06b6d418,
+            transparent 50%
+        ),
+        var(--background);
+
+    color: var(--text);
+
+    transition: background 0.3s, color 0.3s;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   THEME BUTTON
+======================================== */
+
+.theme-toggle {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 22px;
+}
+
+
+/* ========================================
+   LOGIN CONTAINER
+======================================== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 85px 20px 35px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 25px 80px #00000018;
+}
+
+
+/* ========================================
+   BRAND
+======================================== */
+
+.brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+        135deg, #2563eb, #06b6d4
+    );
+    color: white;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.brand h2 {
+    font-size: 24px;
+    letter-spacing: -1px;
+}
+
+.brand h2 span {
+    color: var(--primary);
+}
+
+
+/* ========================================
+   LOGIN HEADING
+======================================== */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.login-heading h1 {
+    font-size: 30px;
+    margin: 14px 0 10px;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   FORM
+======================================== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input);
+    color: var(--text);
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #3b82f620;
+}
+
+.form-group input::placeholder {
+    color: var(--muted);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-wrapper button {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   LOGIN BUTTON
+======================================== */
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg, #2563eb, #0891b2
+    );
+    color: white;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #2563eb40;
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 12px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.login-footer a {
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .login-heading h1 {
+        font-size: 26px;
+    }
+
+    .brand h2 {
+        font-size: 21px;
+    }
+
+    .theme-toggle {
+        top: 15px;
+        right: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+}
