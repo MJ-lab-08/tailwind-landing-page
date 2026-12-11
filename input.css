@@ -118,3 +118,75 @@ body.light-mode #mobileMenuPanel a:hover {
     background-color: #eff6ff;
     color: #0f172a;
 }
+
+#successMessage:not(.hidden) {
+    animation: successSlide 0.4s ease-out;
+}
+
+@keyframes successSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#successProgress {
+    transform-origin: left;
+}
+
+#successProgress.running {
+    animation: countdown 4s linear forwards;
+}
+
+@keyframes countdown {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+
+#successMessage .success-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    color: #34d399;
+}
+
+#successMessage > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#successMessage h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: inherit;
+}
+
+#successMessage p {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+#successMessage .flex-1 {
+    flex: 1;
+    min-width: 0;
+}
+
+#successProgress {
+    width: 100%;
+    height: 4px;
+    background-color: #34d399;
+    border-radius: 10px;
+    transform-origin: left;
+}

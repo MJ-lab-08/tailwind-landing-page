@@ -62,4 +62,221 @@ if (savedTheme === "light") {
 updateThemeIcon();
 
 
+// Contact Form Validation
+
+const contactForm = document.getElementById("contactForm");
+const fullName = document.getElementById("full-name");
+const email = document.getElementById("email");
+const message = document.getElementById("message");
+
+
+
+// ERROR
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const messageError = document.getElementById("messageError");
+
+
+// Success Notification & Automatic Form Reset
+const successMessage = document.getElementById("successMessage");
+const successProgress = document.getElementById("successProgress");
+let successTimer;
+
+
+
+contactForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const nameValue = fullName.value.trim();
+    const emailValue = email.value.trim();
+    const messageValue = message.value.trim();
+
+    if (nameValue === "") {
+
+    nameError.textContent = "Full name is required";
+
+    fullName.classList.add("border-red-500");
+
+} else {
+
+    nameError.textContent = "";
+
+    fullName.classList.remove("border-red-500");
+
+}
+
+  
+
+
+
+
+if (emailValue === "") {
+
+    emailError.textContent = "Email is required";
+    email.classList.add("border-red-500");
+
+} else if (email.validity.typeMismatch) {
+
+    emailError.textContent = "Invalid email address";
+    email.classList.add("border-red-500");
+
+} else {
+
+    emailError.textContent = "";
+    email.classList.remove("border-red-500");
+
+}
+
+
+
+
+
+
+
+   if (messageValue === "") {
+
+    messageError.textContent = "Message is required";
+    message.classList.add("border-red-500");
+
+} else if (messageValue.length < 10) {
+
+    messageError.textContent = "Minimum 10 characters required";
+    message.classList.add("border-red-500");
+
+} else if (message.value.length > 200) {
+
+    messageError.textContent = "Maximum 200 characters allowed";
+    message.classList.add("border-red-500");
+
+} else {
+
+    messageError.textContent = "";
+    message.classList.remove("border-red-500");
+
+}
+
+
+    // ADD TO LOCAL STORAGE
+if (
+    nameValue !== "" &&
+    emailValue !== "" &&
+    !email.validity.typeMismatch &&
+    messageValue.length >= 10 &&
+    message.value.length <= 200
+) {
+    const newContact = {
+        name: nameValue,
+        email: emailValue,
+        message: messageValue
+    };
+
+    const contacts = JSON.parse(
+    localStorage.getItem("contacts")
+) || [];
+
+contacts.push(newContact);
+
+localStorage.setItem("contacts", JSON.stringify(contacts));
+
+console.log("Contact saved successfully");
+
+// Cancel previous timer
+clearTimeout(successTimer);
+
+// Show success notification
+successMessage.classList.remove("hidden");
+
+// Restart progress animation
+successProgress.classList.remove("running");
+
+void successProgress.offsetWidth;
+
+successProgress.classList.add("running");
+
+
+// NEW: Hide notification after 4 seconds
+successTimer = setTimeout(() => {
+
+    successMessage.classList.add("hidden");
+
+}, 4000);
+
+// Reset form fields
+contactForm.reset();
+
+// Reset character counter
+updateCharacterCount();
+
+}
+
+});
+
+
+
+
+// add characterCount
+
+const characterCount = document.getElementById("characterCount");
+
+function updateCharacterCount() {
+    characterCount.textContent = message.value.length + " / 200";
+}
+
+message.addEventListener("input", updateCharacterCount);
+
+updateCharacterCount();
+
+
+
+// real - time error removal for name 
+
+fullName.addEventListener("input", () => {
+
+    if (fullName.value.trim() !== "") {
+
+        nameError.textContent = "";
+        fullName.classList.remove("border-red-500");
+
+    }
+
+});
+
+
+// real - time error removal for email
+
+email.addEventListener("input", () => {
+
+    if (
+        email.value.trim() !== "" &&
+        !email.validity.typeMismatch
+    ) {
+
+        emailError.textContent = "";
+        email.classList.remove("border-red-500");
+
+    }
+
+});
+
+
+
+// real - time error removal for name 
+
+message.addEventListener("input", () => {
+
+    if (
+        message.value.trim().length >= 10 &&
+        message.value.length <= 200
+    ) {
+
+        messageError.textContent = "";
+        message.classList.remove("border-red-500");
+
+    }
+
+});
+
+
+
 
