@@ -190,3 +190,172 @@ body.light-mode #mobileMenuPanel a:hover {
     border-radius: 10px;
     transform-origin: left;
 }
+
+/* ========================================
+   SMOOTH SCROLLING
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ========================================
+   SCROLL PROGRESS INDICATOR
+======================================== */
+
+#scrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #22d3ee
+    );
+    z-index: 1000;
+    pointer-events: none;
+    transition: width 0.1s linear;
+}
+
+
+/* ========================================
+   BACK TO TOP BUTTON
+======================================== */
+
+#backToTop {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #0891b2
+    );
+
+    color: white;
+    border: 1px solid #60a5fa;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+
+    cursor: pointer;
+    z-index: 100;
+
+    /* Initially hidden */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: all 0.3s ease;
+}
+
+
+
+
+
+/* Show button when user scrolls */
+
+#backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* Button hover animation */
+
+#backToTop:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.5);
+}
+
+#backToTop:active {
+    transform: scale(0.95);
+}
+
+
+/* ========================================
+   ACTIVE NAVIGATION LINKS
+======================================== */
+
+header nav a.active-nav {
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+
+/* Keep desktop underline visible */
+
+header nav a.active-nav > span.absolute {
+    width: 100%;
+}
+
+
+/* Mobile active navigation */
+
+#mobileMenuPanel a.active-nav {
+    background-color: rgba(37, 99, 235, 0.15);
+    color: #38bdf8;
+}
+
+
+/* ========================================
+   LIGHT MODE SUPPORT
+======================================== */
+
+body.light-mode header nav a.active-nav {
+    color: #2563eb;
+}
+
+body.light-mode #mobileMenuPanel a.active-nav {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 640px) {
+
+    #backToTop {
+        width: 44px;
+        height: 44px;
+        bottom: 16px;
+        right: 16px;
+    }
+
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    #backToTop,
+    #scrollProgress {
+        transition: none;
+    }
+
+}
+
+/* Highlight active link without changing alignment */
+header nav a.active-nav {
+    color: #38bdf8;
+}
