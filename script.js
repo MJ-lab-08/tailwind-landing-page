@@ -278,5 +278,230 @@ message.addEventListener("input", () => {
 });
 
 
+// ========================================
+// SCROLL NAVIGATION FUNCTIONALITY
+// ========================================
+
+(() => {
+
+    // Select required HTML elements
+
+    const backToTopButton =
+        document.getElementById("backToTop");
+
+    const scrollProgressBar =
+        document.getElementById("scrollProgress");
+
+    const navigationHeader =
+        document.querySelector("header");
+
+    // Select all main website sections
+
+    const pageSections =
+        document.querySelectorAll("main > section[id]");
+
+    // Select desktop and mobile navigation links
+    // Exclude logo and CTA buttons
+
+    const navigationLinks =
+        document.querySelectorAll(
+            "header nav > div.hidden a[href^='#'], " +
+            "#mobileMenuPanel a[href^='#']"
+        );
+
+
+    // ========================================
+    // UPDATE SCROLL FUNCTIONALITIES
+    // ========================================
+
+    function updateScrollNavigation() {
+
+        // Current vertical scroll position
+
+        const scrollPosition = window.scrollY;
+
+
+        // 1. Show or hide Back to Top button
+
+        backToTopButton.classList.toggle(
+            "visible",
+            scrollPosition > 300
+        );
+
+
+        // 2. Calculate scrollable page height
+
+        const scrollableHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+
+        // Calculate scrolling percentage
+
+        const scrollPercentage =
+            scrollableHeight > 0
+                ? (scrollPosition / scrollableHeight) * 100
+                : 0;
+
+
+        // Update progress bar width
+
+        scrollProgressBar.style.width =
+            Math.min(100, Math.max(0, scrollPercentage)) + "%";
+
+
+        // 3. Detect current active section
+
+        let currentSection = "hero";
+
+        const headerHeight =
+            navigationHeader.offsetHeight;
+
+
+        pageSections.forEach((section) => {
+
+            // Get section position on screen
+
+            const sectionTop =
+                section.getBoundingClientRect().top;
+
+
+            // Check whether section has reached navbar
+
+            if (sectionTop <= headerHeight + 30) {
+
+                currentSection = section.id;
+
+            }
+
+        });
+
+
+        // At page bottom, activate the last section
+
+        if (
+            scrollableHeight > 0 &&
+            scrollPosition >= scrollableHeight - 5 &&
+            pageSections.length > 0
+        ) {
+
+            currentSection =
+                pageSections[pageSections.length - 1].id;
+
+        }
+
+
+        // Highlight matching navigation links
+
+        navigationLinks.forEach((link) => {
+
+            const isCurrent =
+                link.getAttribute("href") ===
+                "#" + currentSection;
+
+            link.classList.toggle(
+                "active-nav",
+                isCurrent
+            );
+
+            // Accessibility support
+
+            if (isCurrent) {
+
+                link.setAttribute(
+                    "aria-current",
+                    "location"
+                );
+
+            } else {
+
+                link.removeAttribute("aria-current");
+
+            }
+
+        });
+
+    }
+
+
+    // ========================================
+    // BACK TO TOP CLICK EVENT
+    // ========================================
+
+    backToTopButton.addEventListener("click", () => {
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: reduceMotion
+                ? "instant"
+                : "smooth"
+
+        });
+
+    });
+
+
+    // ========================================
+    // LISTEN FOR SCROLL AND RESIZE EVENTS
+    // ========================================
+
+    let framePending = false;
+
+    function scheduleScrollUpdate() {
+
+        if (!framePending) {
+
+            framePending = true;
+
+            requestAnimationFrame(() => {
+
+                updateScrollNavigation();
+
+                framePending = false;
+
+            });
+
+        }
+
+    }
+
+
+    // Execute whenever the user scrolls
+
+    window.addEventListener(
+        "scroll",
+        scheduleScrollUpdate,
+        { passive: true }
+    );
+
+
+    // Execute when screen size changes
+
+    window.addEventListener(
+        "resize",
+        scheduleScrollUpdate
+    );
+
+
+    // Initial execution when website loads
+
+    updateScrollNavigation();
+
+    // Recalculate after images finish loading
+
+    window.addEventListener(
+        "load",
+        updateScrollNavigation
+    );
+
+})();
+
+
 
 
