@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DigitalFuture | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- Mobile sidebar overlay -->
+    <div id="sidebarOverlay" class="overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">D</span>
+            Digital<span class="accent">Future</span>
+        </a>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-link active">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="#contacts" class="nav-link">
+                <span>☷</span> Contacts
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../index.html" class="nav-link">
+                <span>↗</span> Visit Website
+            </a>
+
+            <!-- ========================================
+     ADMIN PROFILE DROPDOWN
+========================================= -->
+
+            <div class="profile-container">
+
+                <div id="profileMenu" class="profile-menu" hidden>
+
+                    <button type="button" data-profile-action="view">
+                        My Profile
+                    </button>
+
+                    <button type="button" data-profile-action="settings">
+                        Account Settings
+                    </button>
+
+                    <button type="button" data-profile-action="password">
+                        Change Password
+                    </button>
+
+                    <div class="profile-divider"></div>
+
+                    <button type="button" id="logoutButton" class="logout-button">
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+
+                <button id="profileToggle" type="button" class="admin-profile profile-trigger" aria-expanded="false"
+                    aria-controls="profileMenu">
+
+                    <span id="adminAvatar" class="avatar">A</span>
+
+                    <span class="profile-info">
+
+                        <strong id="adminName">Admin</strong>
+
+                        <small id="adminRole">Administrator</small>
+
+                    </span>
+
+                    <span class="profile-arrow">⌃</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main dashboard -->
+    <main class="main-content">
+
+        <!-- Dashboard header -->
+        <header class="dashboard-header">
+
+            <div class="header-left">
+
+                <button id="menuToggle" class="icon-button mobile-menu" aria-label="Toggle menu" aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome to your digital workspace.</p>
+                </div>
+
+            </div>
+
+            <button id="themeToggle" class="icon-button" aria-label="Switch colour theme">
+                ☀
+            </button>
+
+        </header>
+
+
+        <!-- Statistics section -->
+        <section id="overview">
+
+            <div class="section-heading">
+                <p class="eyebrow">OVERVIEW</p>
+                <h2>Your business at a glance</h2>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon blue">☷</div>
+
+                    <p>Total Contacts</p>
+
+                    <h2 id="totalContacts">0</h2>
+
+                    <small>All saved contact records</small>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon cyan">✉</div>
+
+                    <p>Total Messages</p>
+
+                    <h2 id="totalMessages">0</h2>
+
+                    <small>Received contact messages</small>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon purple">◎</div>
+
+                    <p>Unique Emails</p>
+
+                    <h2 id="uniqueEmails">0</h2>
+
+                    <small>Distinct email addresses</small>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact activity graph -->
+        <section class="panel activity-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Contact Activity</h2>
+                    <p>Submissions over the last 7 days</p>
+                </div>
+
+                <span class="period-label">Last 7 days</span>
+
+            </div>
+
+            <div id="activityChart" class="activity-chart">
+                <!-- Graph generated through JavaScript -->
+            </div>
+
+            <p id="chartNote" class="chart-note"></p>
+
+        </section>
+
+
+        <!-- Contact records -->
+        <section id="contacts" class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <p class="eyebrow">CONTACT MANAGEMENT</p>
+                    <h2>Contact Records</h2>
+                    <p>View your website submissions.</p>
+                </div>
+
+                <button id="refreshContacts" class="primary-button">
+                    Refresh Records
+                </button>
+
+            </div>
+
+            <!-- Scrollable table for mobile -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Message</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="contactTableBody">
+
+                        <!-- Dynamic records from LocalStorage -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <p id="recordCount">Showing 0 records</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========================================
+     ADMIN PROFILE MODAL
+========================================= -->
+
+    <dialog id="profileDialog" class="profile-dialog">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">My Profile</h2>
+
+            <button id="closeProfileModal" type="button" class="modal-close" aria-label="Close modal">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <form id="profileForm">
+
+            <div id="profileFields" class="profile-fields"></div>
+
+            <p id="profileFeedback" class="profile-feedback" role="status"></p>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancelProfile" class="secondary-button">
+
+                    Close
+
+                </button>
+
+                <button type="submit" id="saveProfile" class="primary-button">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Authentication must load before dashboard logic -->
+
+    <script src="auth.js"></script>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>
