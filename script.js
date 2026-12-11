@@ -94,121 +94,121 @@ contactForm.addEventListener("submit", (event) => {
 
     if (nameValue === "") {
 
-    nameError.textContent = "Full name is required";
+        nameError.textContent = "Full name is required";
 
-    fullName.classList.add("border-red-500");
+        fullName.classList.add("border-red-500");
 
-} else {
+    } else {
 
-    nameError.textContent = "";
+        nameError.textContent = "";
 
-    fullName.classList.remove("border-red-500");
+        fullName.classList.remove("border-red-500");
 
-}
-
-  
-
-
-
-
-if (emailValue === "") {
-
-    emailError.textContent = "Email is required";
-    email.classList.add("border-red-500");
-
-} else if (email.validity.typeMismatch) {
-
-    emailError.textContent = "Invalid email address";
-    email.classList.add("border-red-500");
-
-} else {
-
-    emailError.textContent = "";
-    email.classList.remove("border-red-500");
-
-}
+    }
 
 
 
 
 
 
+    if (emailValue === "") {
 
-   if (messageValue === "") {
+        emailError.textContent = "Email is required";
+        email.classList.add("border-red-500");
 
-    messageError.textContent = "Message is required";
-    message.classList.add("border-red-500");
+    } else if (email.validity.typeMismatch) {
 
-} else if (messageValue.length < 10) {
+        emailError.textContent = "Invalid email address";
+        email.classList.add("border-red-500");
 
-    messageError.textContent = "Minimum 10 characters required";
-    message.classList.add("border-red-500");
+    } else {
 
-} else if (message.value.length > 200) {
+        emailError.textContent = "";
+        email.classList.remove("border-red-500");
 
-    messageError.textContent = "Maximum 200 characters allowed";
-    message.classList.add("border-red-500");
+    }
 
-} else {
 
-    messageError.textContent = "";
-    message.classList.remove("border-red-500");
 
-}
+
+
+
+
+    if (messageValue === "") {
+
+        messageError.textContent = "Message is required";
+        message.classList.add("border-red-500");
+
+    } else if (messageValue.length < 10) {
+
+        messageError.textContent = "Minimum 10 characters required";
+        message.classList.add("border-red-500");
+
+    } else if (message.value.length > 200) {
+
+        messageError.textContent = "Maximum 200 characters allowed";
+        message.classList.add("border-red-500");
+
+    } else {
+
+        messageError.textContent = "";
+        message.classList.remove("border-red-500");
+
+    }
 
 
     // ADD TO LOCAL STORAGE
-if (
-    nameValue !== "" &&
-    emailValue !== "" &&
-    !email.validity.typeMismatch &&
-    messageValue.length >= 10 &&
-    message.value.length <= 200
-) {
-    const newContact = {
-        name: nameValue,
-        email: emailValue,
-        message: messageValue
-    };
+    if (
+        nameValue !== "" &&
+        emailValue !== "" &&
+        !email.validity.typeMismatch &&
+        messageValue.length >= 10 &&
+        message.value.length <= 200
+    ) {
+        const newContact = {
+            name: nameValue,
+            email: emailValue,
+            message: messageValue
+        };
 
-    const contacts = JSON.parse(
-    localStorage.getItem("contacts")
-) || [];
+        const contacts = JSON.parse(
+            localStorage.getItem("contacts")
+        ) || [];
 
-contacts.push(newContact);
+        contacts.push(newContact);
 
-localStorage.setItem("contacts", JSON.stringify(contacts));
+        localStorage.setItem("contacts", JSON.stringify(contacts));
 
-console.log("Contact saved successfully");
+        console.log("Contact saved successfully");
 
-// Cancel previous timer
-clearTimeout(successTimer);
+        // Cancel previous timer
+        clearTimeout(successTimer);
 
-// Show success notification
-successMessage.classList.remove("hidden");
+        // Show success notification
+        successMessage.classList.remove("hidden");
 
-// Restart progress animation
-successProgress.classList.remove("running");
+        // Restart progress animation
+        successProgress.classList.remove("running");
 
-void successProgress.offsetWidth;
+        void successProgress.offsetWidth;
 
-successProgress.classList.add("running");
+        successProgress.classList.add("running");
 
 
-// NEW: Hide notification after 4 seconds
-successTimer = setTimeout(() => {
+        // NEW: Hide notification after 4 seconds
+        successTimer = setTimeout(() => {
 
-    successMessage.classList.add("hidden");
+            successMessage.classList.add("hidden");
 
-}, 4000);
+        }, 4000);
 
-// Reset form fields
-contactForm.reset();
+        // Reset form fields
+        contactForm.reset();
 
-// Reset character counter
-updateCharacterCount();
+        // Reset character counter
+        updateCharacterCount();
 
-}
+    }
 
 });
 
@@ -501,6 +501,135 @@ message.addEventListener("input", () => {
     );
 
 })();
+
+// ========================================
+// SCROLL REVEAL ANIMATIONS
+// ========================================
+
+(() => {
+
+    // Check browser support and motion preference
+
+    if (
+        !("IntersectionObserver" in window) ||
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+        return;
+    }
+
+
+    // Select feature and contact section headings
+
+    const revealHeadings = document.querySelectorAll(
+        "#features > div:first-child, " +
+        "#contact > div:first-child"
+    );
+
+
+    // Select all feature cards
+
+    const featureCards = document.querySelectorAll(
+        "#features article"
+    );
+
+
+    // Select all contact information cards
+
+    const contactCards = document.querySelectorAll(
+        "#contact article"
+    );
+
+
+    // Create IntersectionObserver
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                // Check if element enters the viewport
+
+                if (entry.isIntersecting) {
+
+                    // Start the reveal animation
+
+                    entry.target.classList.add(
+                        "is-revealed"
+                    );
+
+                    // Animate each element only once
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.1
+        }
+
+    );
+
+
+    // Function to prepare reveal elements
+
+    function setupReveal(elements, stagger = false) {
+
+        elements.forEach((element, index) => {
+
+            // Apply initial animation state
+
+            element.classList.add("scroll-reveal");
+
+
+            // Add delay between cards
+
+            const delay = stagger
+                ? (index % 2) * 120
+                : 0;
+
+
+            // Set individual animation delay
+
+            element.style.setProperty(
+                "--reveal-delay",
+                delay + "ms"
+            );
+
+
+            // Observe the element
+
+            revealObserver.observe(element);
+
+        });
+
+    }
+
+
+    // Initialize heading animations
+
+    setupReveal(revealHeadings);
+
+
+    // Initialize feature card animations
+
+    setupReveal(featureCards, true);
+
+
+    // Initialize contact card animations
+
+    setupReveal(contactCards, true);
+
+})();
+
+
+
+
 
 
 

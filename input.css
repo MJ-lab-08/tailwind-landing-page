@@ -359,3 +359,43 @@ body.light-mode #mobileMenuPanel a.active-nav {
 header nav a.active-nav {
     color: #38bdf8;
 }
+
+
+/* ========================================
+   SCROLL REVEAL ANIMATIONS
+======================================== */
+
+/* Initial state before entering the viewport */
+
+/* Initial animation state */
+.scroll-reveal {
+    opacity: 0;
+    translate: 0 50px;
+
+    transition:
+        opacity 1s ease,
+        translate 1s cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+
+/* Visible state after entering the viewport */
+
+.scroll-reveal.is-revealed {
+    opacity: 1;
+    translate: 0 0;
+}
+
+
+/* Remove animations for reduced-motion users */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+
+}
