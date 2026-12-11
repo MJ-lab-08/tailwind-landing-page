@@ -140,11 +140,6 @@
     <main> <!-- HERO SECTION -->
 
 
-
-
-
-
-
         <section id="hero"
             class="grid grid-cols-1 md:grid-cols-2 items-center gap-10 max-w-6xl mx-auto px-6 py-16 md:py-20 lg:py-24 scroll-mt-20">
 
@@ -177,6 +172,10 @@
         </section>
 
 
+
+
+
+        <!-- Feature Section -->
 
         <section id="features" class="max-w-6xl mx-auto px-6 py-20 scroll-mt-20">
 
@@ -703,7 +702,7 @@
                 <!-- Right: Contact form -->
                 <div class="lg:col-span-3">
 
-                    <form action="#" method="post"
+                    <form id="contactForm" novalidate action="#" method="post"
                         class="group relative overflow-hidden rounded-3xl border border-blue-400/20 bg-gradient-to-br from-[#142A53] via-[#0D1933] to-[#070E20] p-6 shadow-2xl shadow-blue-950/40 transition-all duration-500 hover:border-blue-400/40 sm:p-8">
 
                         <!-- Background lighting -->
@@ -744,7 +743,10 @@
                                 <input type="text" id="full-name" name="name" placeholder="Enter your full name"
                                     autocomplete="name" required
                                     class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20">
+                                <p id="nameError" class="mt-2 text-sm text-red-500"></p>
                             </div>
+
+
 
                             <!-- Email -->
                             <div class="mb-6">
@@ -755,7 +757,9 @@
                                 <input type="email" id="email" name="email" placeholder="you@example.com"
                                     autocomplete="email" required
                                     class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20">
+                                <p id="emailError" class="mt-2 text-sm text-red-500"></p>
                             </div>
+
 
                             <!-- Message -->
                             <div class="mb-8">
@@ -763,9 +767,13 @@
                                     Your Message
                                 </label>
 
-                                <textarea id="message" name="message" rows="5"
+                                <textarea id="message" name="message" rows="5" minlength="10" maxlength="200"
                                     placeholder="Tell us about your project..." required
                                     class="w-full resize-y rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white placeholder:text-slate-500 outline-none  focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"></textarea>
+                                <p id="messageError" class="mt-2 text-sm text-red-500"></p>
+                                <p id="characterCount" class="mt-2 text-right text-sm text-slate-400">
+                                    0 / 200
+                                </p>
                             </div>
 
                             <!-- Submit Button -->
@@ -783,6 +791,48 @@
                                 </svg>
 
                             </button>
+                            <div id="successMessage" role="status" class="hidden mt-4 rounded-xl border border-emerald-500/30
+                                  bg-emerald-500/10 p-4">
+
+                                <div class="flex items-center gap-3">
+
+                                    <!-- Success Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" class="success-icon">
+
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path d="m8 12 3 3 5-6" />
+
+                                    </svg>
+
+                                    <!-- Notification Content -->
+                                    <div class="flex-1">
+
+                                        <h4 class="text-sm font-semibold">
+                                            Contact saved successfully!
+                                        </h4>
+
+                                        <p class="mt-1 text-xs text-emerald-500">
+                                            Your details have been saved locally.
+                                        </p>
+
+                                        <!-- Progress Bar -->
+                                        <div class="mt-3 h-1 overflow-hidden
+                rounded-full bg-emerald-500/20">
+
+                                            <div id="successProgress" class="h-full w-full rounded-full
+                    bg-emerald-400">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
 
                         </div>
                     </form>
@@ -793,6 +843,9 @@
             </div>
 
         </section>
+
+
+
 
 
     </main>
