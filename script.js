@@ -166,9 +166,12 @@ contactForm.addEventListener("submit", (event) => {
         message.value.length <= 200
     ) {
         const newContact = {
+            id: crypto.randomUUID(),
             name: nameValue,
             email: emailValue,
             message: messageValue,
+            status: "New",
+            notes: "",
 
 
             // Save submission date and time

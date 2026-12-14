@@ -182,23 +182,78 @@ navLinks.forEach((link) => {
 
 function getContacts() {
 
-    const savedContacts = localStorage.getItem("contacts");
+    // Read existing contacts
 
-    const contacts = JSON.parse(savedContacts || "[]");
-
-    // Check that stored data is an array
+    const contacts = JSON.parse(
+        localStorage.getItem("contacts") || "[]"
+    );
 
     if (!Array.isArray(contacts)) {
-
         throw new Error("Invalid contacts data");
+    }
+
+    let changed = false;
+
+    const usedIds = new Set();
+
+    const validStatuses = [
+        "New",
+        "Pending",
+        "Replied",
+        "Resolved"
+    ];
+
+    contacts.forEach(contact => {
+
+        // Add unique ID if missing or duplicated
+
+        if (!contact.id || usedIds.has(contact.id)) {
+
+            contact.id = crypto.randomUUID();
+
+            changed = true;
+
+        }
+
+        usedIds.add(contact.id);
+
+
+        // Add default status
+
+        if (!validStatuses.includes(contact.status)) {
+
+            contact.status = "New";
+
+            changed = true;
+
+        }
+
+
+        // Add internal notes
+
+        if (typeof contact.notes !== "string") {
+
+            contact.notes = "";
+
+            changed = true;
+
+        }
+
+    });
+
+
+    // Save only if records were updated
+
+    if (changed) {
+
+        localStorage.setItem(
+            "contacts",
+            JSON.stringify(contacts)
+        );
 
     }
 
-    return contacts.filter((contact) => {
-
-        return contact && typeof contact === "object";
-
-    });
+    return contacts;
 
 }
 
@@ -267,7 +322,7 @@ function showTableMessage(message) {
 
     const cell = document.createElement("td");
 
-    cell.colSpan = 4;
+    cell.colSpan = 6;
 
     cell.className = "empty-state";
 
@@ -286,57 +341,11 @@ function showTableMessage(message) {
 
 function renderContacts(contacts) {
 
-    // Remove previous table records
+    if (window.InquiriesUI) {
 
-    tableBody.replaceChildren();
-
-
-    // Display empty state
-
-    if (contacts.length === 0) {
-
-        showTableMessage(
-            "No contacts yet. Submit a message from the website."
-        );
-
-        recordCount.textContent = "Showing 0 records";
-
-        return;
+        window.InquiriesUI.render(contacts);
 
     }
-
-
-    // DocumentFragment groups all new rows
-
-    const fragment = document.createDocumentFragment();
-
-
-    contacts.forEach((contact, index) => {
-
-        const row = document.createElement("tr");
-
-        row.appendChild(createCell(index + 1));
-
-        row.appendChild(createCell(contact.name));
-
-        row.appendChild(createCell(contact.email));
-
-        row.appendChild(createCell(contact.message));
-
-        fragment.appendChild(row);
-
-    });
-
-
-    // Insert all rows into the table
-
-    tableBody.appendChild(fragment);
-
-
-    // Update record count
-
-    recordCount.textContent =
-        `Showing ${contacts.length} records`;
 
 }
 

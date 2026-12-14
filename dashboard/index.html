@@ -26,14 +26,34 @@
 
         <p class="menu-label">WORKSPACE</p>
 
+        <!-- Dashboard Navigation -->
+
         <nav class="navigation">
 
-            <a href="#overview" class="nav-link active">
+            <!-- Overview Module -->
+
+            <a href="#overview" class="nav-link active" data-module="overview">
+
                 <span>▦</span> Overview
+
             </a>
 
-            <a href="#contacts" class="nav-link">
-                <span>☷</span> Contacts
+
+            <!-- Services Module -->
+
+            <a href="#services" class="nav-link" data-module="services">
+
+                <span>◇</span> Services
+
+            </a>
+
+
+            <!-- Contact Inquiries Module -->
+
+            <a href="#contacts" class="nav-link" data-module="contacts">
+
+                <span>✉</span> Contact Inquiries
+
             </a>
 
         </nav>
@@ -199,51 +219,249 @@
         </section>
 
 
-        <!-- Contact records -->
-        <section id="contacts" class="panel">
 
-            <div class="panel-header">
+
+
+
+        <!-- ========================================
+     SERVICES MANAGEMENT SECTION
+========================================= -->
+
+        <section id="services" hidden>
+
+            <!-- Section Heading -->
+
+            <div class="module-heading">
 
                 <div>
-                    <p class="eyebrow">CONTACT MANAGEMENT</p>
-                    <h2>Contact Records</h2>
-                    <p>View your website submissions.</p>
+                    <p class="eyebrow">CONTENT MANAGEMENT</p>
+
+                    <h2>Services Management</h2>
+
+                    <p>Manage and publish your digital offerings.</p>
                 </div>
 
-                <button id="refreshContacts" class="primary-button">
-                    Refresh Records
+                <button id="addService" type="button" class="primary-button">
+
+                    + Add Service
+
                 </button>
 
             </div>
 
-            <!-- Scrollable table for mobile -->
-            <div class="table-wrapper">
 
-                <table>
+            <!-- Services Statistics -->
 
-                    <thead>
+            <div class="stats-grid">
 
-                        <tr>
-                            <th>#</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Message</th>
-                        </tr>
+                <article class="stat-card">
 
-                    </thead>
+                    <p>Total Services</p>
 
-                    <tbody id="contactTableBody">
+                    <h2 id="serviceTotal">0</h2>
 
-                        <!-- Dynamic records from LocalStorage -->
+                    <small>All service records</small>
 
-                    </tbody>
+                </article>
 
-                </table>
+
+                <article class="stat-card">
+
+                    <p>Published</p>
+
+                    <h2 id="servicePublished">0</h2>
+
+                    <small>Visible on the website</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <p>Drafts</p>
+
+                    <h2 id="serviceDrafts">0</h2>
+
+                    <small>Not publicly visible</small>
+
+                </article>
 
             </div>
 
-            <div class="table-footer">
-                <p id="recordCount">Showing 0 records</p>
+
+            <!-- Services Management Panel -->
+
+            <div class="panel">
+
+                <!-- Search and Filter -->
+
+                <div class="management-toolbar">
+
+                    <input id="serviceSearch" type="search" aria-label="Search services"
+                        placeholder="Search services...">
+
+
+                    <select id="serviceFilter" aria-label="Filter services">
+
+                        <option value="All">All statuses</option>
+
+                        <option value="Published">Published</option>
+
+                        <option value="Draft">Draft</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Dynamic Service Cards -->
+
+                <div id="serviceGrid" class="service-catalogue">
+                </div>
+
+
+                <!-- Total Records -->
+
+                <p id="serviceCount" class="management-count">
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- Contact records -->
+        <!-- ========================================
+     CONTACT INQUIRY MANAGEMENT
+========================================= -->
+
+        <section id="contacts" hidden>
+
+            <!-- Section Heading -->
+
+            <div class="module-heading">
+
+                <div>
+                    <p class="eyebrow">CUSTOMER MANAGEMENT</p>
+
+                    <h2>Contact Inquiries</h2>
+
+                    <p>Track and manage incoming customer requests.</p>
+                </div>
+
+                <button id="refreshContacts" type="button" class="secondary-button">
+
+                    Refresh Records
+
+                </button>
+
+            </div>
+
+
+            <!-- Inquiry Statistics -->
+
+            <div class="inquiry-stats">
+
+                <article class="stat-card">
+                    <p>New</p>
+                    <h2 id="inquiryNew">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="inquiryPending">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Replied</p>
+                    <h2 id="inquiryReplied">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Resolved</p>
+                    <h2 id="inquiryResolved">0</h2>
+                </article>
+
+            </div>
+
+
+            <!-- Inquiry Management Panel -->
+
+            <div class="panel">
+
+                <!-- Search and Filter -->
+
+                <div class="management-toolbar">
+
+                    <input id="inquirySearch" type="search" aria-label="Search inquiries"
+                        placeholder="Search inquiries...">
+
+
+                    <select id="inquiryFilter" aria-label="Filter inquiries">
+
+                        <option value="All">All statuses</option>
+
+                        <option value="New">New</option>
+
+                        <option value="Pending">Pending</option>
+
+                        <option value="Replied">Replied</option>
+
+                        <option value="Resolved">Resolved</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Customer Inquiries Table -->
+
+                <div class="table-wrapper">
+
+                    <table class="inquiry-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>Customer</th>
+
+                                <th>Message</th>
+
+                                <th>Status</th>
+
+                                <th>Received</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- JavaScript will insert records here -->
+
+                        <tbody id="contactTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Total Records -->
+
+                <div class="table-footer">
+
+                    <p id="recordCount">
+                        Showing 0 inquiries
+                    </p>
+
+                </div>
+
             </div>
 
         </section>
@@ -295,11 +513,302 @@
 
     </dialog>
 
-    <!-- Authentication must load before dashboard logic -->
 
-    <script src="auth.js"></script>
 
-    <script src="dashboard.js"></script>
+
+    <!-- ========================================
+     SERVICE CRUD POPUP MODAL
+========================================= -->
+
+    <dialog id="serviceDialog" class="profile-dialog management-dialog" aria-labelledby="serviceModalTitle">
+
+        <!-- Modal Header -->
+
+        <div class="modal-header">
+
+            <h2 id="serviceModalTitle">
+                Service Details
+            </h2>
+
+            <button type="button" class="modal-close" data-close-dialog="serviceDialog" aria-label="Close">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <!-- Service Form -->
+
+        <form id="serviceForm">
+
+            <div id="serviceFields" class="profile-fields">
+
+                <!-- Service Title -->
+
+                <div class="profile-field">
+
+                    <label for="serviceTitle">
+                        Service Title
+                    </label>
+
+                    <input id="serviceTitle" type="text" placeholder="Enter service title" minlength="3" maxlength="100"
+                        required>
+
+                </div>
+
+
+                <!-- Service Description -->
+
+                <div class="profile-field">
+
+                    <label for="serviceDescription">
+                        Description
+                    </label>
+
+                    <textarea id="serviceDescription" rows="5" placeholder="Enter service description" minlength="10"
+                        maxlength="500" required></textarea>
+
+                </div>
+
+
+                <!-- Publication Status -->
+
+                <div class="profile-field">
+
+                    <label for="serviceStatus">
+                        Publication Status
+                    </label>
+
+                    <select id="serviceStatus">
+
+                        <option value="Published">
+                            Published
+                        </option>
+
+                        <option value="Draft">
+                            Draft
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <p class="management-hint">
+
+                    Published services appear on the public website.
+
+                </p>
+
+            </div>
+
+
+            <!-- Delete Confirmation -->
+
+            <p id="serviceDeleteText" class="delete-confirmation" hidden></p>
+
+
+            <!-- Validation Feedback -->
+
+            <p id="serviceFeedback" class="profile-feedback" role="alert"></p>
+
+
+            <!-- Modal Buttons -->
+
+            <div class="modal-actions">
+
+                <button type="button" class="secondary-button" data-close-dialog="serviceDialog">
+
+                    Cancel
+
+                </button>
+
+
+                <button id="saveService" type="submit" class="primary-button">
+
+                    Save Service
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+
+
+
+
+    <!-- ========================================
+     CONTACT INQUIRY POPUP MODAL
+========================================= -->
+
+    <dialog id="inquiryDialog" class="profile-dialog management-dialog" aria-labelledby="inquiryModalTitle">
+
+        <!-- Modal Header -->
+
+        <div class="modal-header">
+
+            <h2 id="inquiryModalTitle">
+                Inquiry Details
+            </h2>
+
+            <button type="button" class="modal-close" data-close-dialog="inquiryDialog" aria-label="Close">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <!-- Inquiry Form -->
+
+        <form id="inquiryForm">
+
+            <div id="inquiryFields" class="profile-fields">
+
+                <!-- Customer Name -->
+
+                <div class="profile-field">
+
+                    <label for="inquiryName">
+                        Customer Name
+                    </label>
+
+                    <input id="inquiryName" type="text" readonly>
+
+                </div>
+
+
+                <!-- Customer Email -->
+
+                <div class="profile-field">
+
+                    <label for="inquiryEmail">
+                        Email Address
+                    </label>
+
+                    <input id="inquiryEmail" type="email" readonly>
+
+                </div>
+
+
+                <!-- Original Customer Message -->
+
+                <div class="profile-field">
+
+                    <label for="inquiryMessage">
+                        Original Message
+                    </label>
+
+                    <textarea id="inquiryMessage" rows="4" readonly></textarea>
+
+                </div>
+
+
+                <p class="management-hint">
+
+                    Original customer information cannot be edited.
+
+                </p>
+
+
+                <!-- Inquiry Status -->
+
+                <div class="profile-field">
+
+                    <label for="inquiryStatus">
+                        Inquiry Status
+                    </label>
+
+                    <select id="inquiryStatus">
+
+                        <option value="New">New</option>
+
+                        <option value="Pending">Pending</option>
+
+                        <option value="Replied">Replied</option>
+
+                        <option value="Resolved">Resolved</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Internal Admin Notes -->
+
+                <div class="profile-field">
+
+                    <label for="inquiryNotes">
+                        Internal Notes
+                    </label>
+
+                    <textarea id="inquiryNotes" rows="3" maxlength="1000"
+                        placeholder="Add internal notes..."></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- Delete Confirmation -->
+
+            <p id="inquiryDeleteText" class="delete-confirmation" hidden></p>
+
+
+            <!-- Validation Feedback -->
+
+            <p id="inquiryFeedback" class="profile-feedback" role="alert"></p>
+
+
+            <!-- Modal Buttons -->
+
+            <div class="modal-actions">
+
+                <button type="button" class="secondary-button" data-close-dialog="inquiryDialog">
+
+                    Cancel
+
+                </button>
+
+                <button id="saveInquiry" type="submit" class="primary-button">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- Shared Success and Error Notification -->
+
+    <div id="managementToast" class="management-toast" role="status" hidden></div>
+
+
+<!-- Admin Authentication -->
+<script src="auth.js"></script>
+
+<!-- Shared Services Storage -->
+<script src="../services.js"></script>
+
+<!-- Dashboard Core Functionality -->
+<script src="dashboard.js"></script>
+
+<!-- Services CRUD Management -->
+<script src="services-admin.js"></script>
+
+<!-- Contact Inquiry Management -->
+<script src="inquiries.js"></script>
 
 </body>
 
