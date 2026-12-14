@@ -150,6 +150,23 @@ window.InquiriesUI = (() => {
 
         });
 
+
+
+        // Apply inquiry sorting
+
+        const sortValue = document.getElementById(
+            "inquirySort"
+        ).value;
+
+        contacts = sortRecords(
+            contacts,
+            sortValue,
+            "name"
+        );
+
+
+
+
         // Clear previous records
 
         tableBody.replaceChildren();
@@ -261,441 +278,447 @@ window.InquiriesUI = (() => {
         .addEventListener("change", loadDashboard);
 
 
+// Listen for inquiry sorting changes
+
+document.getElementById("inquirySort")
+    .addEventListener("change", loadDashboard);
+
+
     // ========================================
-// VIEW CUSTOMER INQUIRY
-// ========================================
+    // VIEW CUSTOMER INQUIRY
+    // ========================================
 
-const dialog = document.getElementById("inquiryDialog");
+    const dialog = document.getElementById("inquiryDialog");
 
-const form = document.getElementById("inquiryForm");
+    const form = document.getElementById("inquiryForm");
 
-const fields = document.getElementById("inquiryFields");
+    const fields = document.getElementById("inquiryFields");
 
-const name = document.getElementById("inquiryName");
+    const name = document.getElementById("inquiryName");
 
-const email = document.getElementById("inquiryEmail");
+    const email = document.getElementById("inquiryEmail");
 
-const message = document.getElementById("inquiryMessage");
+    const message = document.getElementById("inquiryMessage");
 
-const status = document.getElementById("inquiryStatus");
+    const status = document.getElementById("inquiryStatus");
 
-const notes = document.getElementById("inquiryNotes");
+    const notes = document.getElementById("inquiryNotes");
 
-const feedback = document.getElementById("inquiryFeedback");
+    const feedback = document.getElementById("inquiryFeedback");
 
-const saveButton = document.getElementById("saveInquiry");
+    const saveButton = document.getElementById("saveInquiry");
 
-const deleteText = document.getElementById("inquiryDeleteText");
+    const deleteText = document.getElementById("inquiryDeleteText");
 
-let mode = "view";
+    let mode = "view";
 
-let selectedId = null;
+    let selectedId = null;
 
 
-// Open View Inquiry Popup
+    // Open View Inquiry Popup
 
-tableBody.addEventListener("click", event => {
+    tableBody.addEventListener("click", event => {
 
-    const button = event.target.closest(
-        "button[data-action][data-id]"
-    );
+        const button = event.target.closest(
+            "button[data-action][data-id]"
+        );
 
-    if (!button) return;
+        if (!button) return;
 
-    if (button.dataset.action !== "view") return;
+        if (button.dataset.action !== "view") return;
 
 
-    // Find selected customer
+        // Find selected customer
 
-    const contact = getContacts().find(
+        const contact = getContacts().find(
 
-        item => item.id === button.dataset.id
+            item => item.id === button.dataset.id
 
-    );
+        );
 
-    if (!contact) return;
+        if (!contact) return;
 
-    mode = "view";
+        mode = "view";
 
-    selectedId = contact.id;
+        selectedId = contact.id;
 
 
-    // Display customer details
+        // Display customer details
 
-    name.value = contact.name;
+        name.value = contact.name;
 
-    email.value = contact.email;
+        email.value = contact.email;
 
-    message.value = contact.message;
+        message.value = contact.message;
 
-    status.value = contact.status;
+        status.value = contact.status;
 
-    notes.value = contact.notes || "";
+        notes.value = contact.notes || "";
 
 
-    // Disable editing
+        // Disable editing
 
-    status.disabled = true;
+        status.disabled = true;
 
-    notes.readOnly = true;
+        notes.readOnly = true;
 
 
-    // Reset popup appearance
+        // Reset popup appearance
 
-    fields.hidden = false;
+        fields.hidden = false;
 
-    deleteText.hidden = true;
+        deleteText.hidden = true;
 
-    feedback.textContent = "";
+        feedback.textContent = "";
 
-    saveButton.hidden = true;
+        saveButton.hidden = true;
 
-    document.getElementById("inquiryModalTitle")
-        .textContent = "Inquiry Details";
+        document.getElementById("inquiryModalTitle")
+            .textContent = "Inquiry Details";
 
 
-    // Open popup
+        // Open popup
 
-    dialog.showModal();
+        dialog.showModal();
 
-});
+    });
 
-// ========================================
-// OPEN UPDATE INQUIRY POPUP
-// ========================================
+    // ========================================
+    // OPEN UPDATE INQUIRY POPUP
+    // ========================================
 
-tableBody.addEventListener("click", event => {
+    tableBody.addEventListener("click", event => {
 
-    const button = event.target.closest(
-        "button[data-action][data-id]"
-    );
+        const button = event.target.closest(
+            "button[data-action][data-id]"
+        );
 
-    if (!button) return;
+        if (!button) return;
 
-    if (button.dataset.action !== "edit") return;
+        if (button.dataset.action !== "edit") return;
 
 
-    // Find selected inquiry
+        // Find selected inquiry
 
-    const contact = getContacts().find(
+        const contact = getContacts().find(
 
-        item => item.id === button.dataset.id
+            item => item.id === button.dataset.id
 
-    );
+        );
 
-    if (!contact) return;
+        if (!contact) return;
 
-    mode = "edit";
+        mode = "edit";
 
-    selectedId = contact.id;
+        selectedId = contact.id;
 
 
-    // Display original customer information
+        // Display original customer information
 
-    name.value = contact.name;
+        name.value = contact.name;
 
-    email.value = contact.email;
+        email.value = contact.email;
 
-    message.value = contact.message;
+        message.value = contact.message;
 
 
-    // Display current status and notes
+        // Display current status and notes
 
-    status.value = contact.status;
+        status.value = contact.status;
 
-    notes.value = contact.notes || "";
+        notes.value = contact.notes || "";
 
 
-    // Enable status and notes editing
+        // Enable status and notes editing
 
-    status.disabled = false;
+        status.disabled = false;
 
-    notes.readOnly = false;
+        notes.readOnly = false;
 
 
-    // Reset popup appearance
+        // Reset popup appearance
 
-    fields.hidden = false;
+        fields.hidden = false;
 
-    deleteText.hidden = true;
+        deleteText.hidden = true;
 
-    feedback.textContent = "";
+        feedback.textContent = "";
 
-    saveButton.hidden = false;
+        saveButton.hidden = false;
 
-    saveButton.className = "primary-button";
+        saveButton.className = "primary-button";
 
-    saveButton.textContent = "Save Changes";
+        saveButton.textContent = "Save Changes";
 
 
-    // Change popup heading
+        // Change popup heading
 
-    document.getElementById("inquiryModalTitle")
-        .textContent = "Update Inquiry";
+        document.getElementById("inquiryModalTitle")
+            .textContent = "Update Inquiry";
 
 
-    // Open popup
+        // Open popup
 
-    dialog.showModal();
+        dialog.showModal();
 
-});
+    });
 
-// ========================================
-// SAVE UPDATED INQUIRY
-// ========================================
+    // ========================================
+    // SAVE UPDATED INQUIRY
+    // ========================================
 
-form.addEventListener("submit", event => {
+    form.addEventListener("submit", event => {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    if (mode !== "edit") return;
+        if (mode !== "edit") return;
 
-    feedback.textContent = "";
+        feedback.textContent = "";
 
-    try {
+        try {
 
-        // Read existing contacts
+            // Read existing contacts
 
-        const contacts = getContacts();
+            const contacts = getContacts();
 
 
-        // Check selected inquiry exists
+            // Check selected inquiry exists
 
-        if (!contacts.some(contact => contact.id === selectedId)) {
+            if (!contacts.some(contact => contact.id === selectedId)) {
 
-            feedback.textContent = "Inquiry no longer exists.";
+                feedback.textContent = "Inquiry no longer exists.";
 
-            return;
-
-        }
-
-
-        // Validate inquiry status
-
-        const validStatuses = [
-            "New",
-            "Pending",
-            "Replied",
-            "Resolved"
-        ];
-
-        if (!validStatuses.includes(status.value)) {
-
-            feedback.textContent = "Invalid status.";
-
-            return;
-
-        }
-
-
-        // Update selected inquiry
-
-        const updatedContacts = contacts.map(contact => {
-
-            if (contact.id === selectedId) {
-
-                return {
-
-                    ...contact,
-
-                    status: status.value,
-
-                    notes: notes.value.trim(),
-
-                    updatedAt: new Date().toISOString()
-
-                };
+                return;
 
             }
 
-            return contact;
 
-        });
+            // Validate inquiry status
 
+            const validStatuses = [
+                "New",
+                "Pending",
+                "Replied",
+                "Resolved"
+            ];
 
-        // Save updated contacts
+            if (!validStatuses.includes(status.value)) {
 
-        localStorage.setItem(
+                feedback.textContent = "Invalid status.";
 
-            "contacts",
+                return;
 
-            JSON.stringify(updatedContacts)
+            }
 
-        );
 
+            // Update selected inquiry
 
-        // Refresh dashboard
+            const updatedContacts = contacts.map(contact => {
 
-        loadDashboard();
+                if (contact.id === selectedId) {
 
+                    return {
 
-        // Close popup
+                        ...contact,
 
-        dialog.close();
+                        status: status.value,
 
+                        notes: notes.value.trim(),
 
-        // Show success notification
+                        updatedAt: new Date().toISOString()
 
-        UI.notify("Inquiry updated successfully.");
+                    };
 
-    } catch (error) {
+                }
 
-        feedback.textContent = "Unable to update inquiry.";
+                return contact;
 
-        console.error(error);
+            });
 
-    }
 
-});
+            // Save updated contacts
 
-// ========================================
-// OPEN DELETE INQUIRY POPUP
-// ========================================
+            localStorage.setItem(
 
-tableBody.addEventListener("click", event => {
+                "contacts",
 
-    const button = event.target.closest(
-        "button[data-action][data-id]"
-    );
+                JSON.stringify(updatedContacts)
 
-    if (!button) return;
+            );
 
-    if (button.dataset.action !== "delete") return;
 
+            // Refresh dashboard
 
-    // Find selected inquiry
+            loadDashboard();
 
-    const contact = getContacts().find(
-        item => item.id === button.dataset.id
-    );
 
-    if (!contact) return;
+            // Close popup
 
-    mode = "delete";
+            dialog.close();
 
-    selectedId = contact.id;
 
+            // Show success notification
 
-    // Hide customer information
+            UI.notify("Inquiry updated successfully.");
 
-    fields.hidden = true;
+        } catch (error) {
 
+            feedback.textContent = "Unable to update inquiry.";
 
-    // Show delete confirmation
-
-    deleteText.hidden = false;
-
-    deleteText.textContent =
-        `Are you sure you want to delete the inquiry submitted by "${contact.name}"? This action cannot be undone.`;
-
-
-    // Clear previous feedback
-
-    feedback.textContent = "";
-
-
-    // Configure Delete button
-
-    saveButton.hidden = false;
-
-    saveButton.className = "danger-button";
-
-    saveButton.textContent = "Delete Inquiry";
-
-
-    // Change popup heading
-
-    document.getElementById("inquiryModalTitle")
-        .textContent = "Delete Inquiry";
-
-
-    // Open popup
-
-    dialog.showModal();
-
-    dialog.querySelector(
-        ".modal-actions .secondary-button"
-    ).focus();
-
-});
-
-// ========================================
-// CONFIRM DELETE INQUIRY
-// ========================================
-
-form.addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    // Only handle Delete operation
-
-    if (mode !== "delete") return;
-
-    feedback.textContent = "";
-
-    try {
-
-        // Read existing contacts
-
-        const contacts = getContacts();
-
-
-        // Check selected inquiry exists
-
-        if (!contacts.some(contact => contact.id === selectedId)) {
-
-            feedback.textContent = "Inquiry no longer exists.";
-
-            return;
+            console.error(error);
 
         }
 
+    });
 
-        // Remove selected inquiry
+    // ========================================
+    // OPEN DELETE INQUIRY POPUP
+    // ========================================
 
-        const updatedContacts = contacts.filter(
+    tableBody.addEventListener("click", event => {
 
-            contact => contact.id !== selectedId
-
+        const button = event.target.closest(
+            "button[data-action][data-id]"
         );
 
+        if (!button) return;
 
-        // Save remaining contacts
+        if (button.dataset.action !== "delete") return;
 
-        localStorage.setItem(
 
-            "contacts",
+        // Find selected inquiry
 
-            JSON.stringify(updatedContacts)
-
+        const contact = getContacts().find(
+            item => item.id === button.dataset.id
         );
 
+        if (!contact) return;
 
-        // Refresh dashboard and statistics
+        mode = "delete";
 
-        loadDashboard();
-
-
-        // Close popup
-
-        dialog.close();
+        selectedId = contact.id;
 
 
-        // Show success notification
+        // Hide customer information
 
-        UI.notify("Inquiry deleted successfully.");
+        fields.hidden = true;
 
-    } catch (error) {
 
-        feedback.textContent = "Unable to delete inquiry.";
+        // Show delete confirmation
 
-        console.error(error);
+        deleteText.hidden = false;
 
-    }
+        deleteText.textContent =
+            `Are you sure you want to delete the inquiry submitted by "${contact.name}"? This action cannot be undone.`;
 
-});
 
-// CONTACT INQUIRY MANAGEMENT COMPLETE
+        // Clear previous feedback
+
+        feedback.textContent = "";
+
+
+        // Configure Delete button
+
+        saveButton.hidden = false;
+
+        saveButton.className = "danger-button";
+
+        saveButton.textContent = "Delete Inquiry";
+
+
+        // Change popup heading
+
+        document.getElementById("inquiryModalTitle")
+            .textContent = "Delete Inquiry";
+
+
+        // Open popup
+
+        dialog.showModal();
+
+        dialog.querySelector(
+            ".modal-actions .secondary-button"
+        ).focus();
+
+    });
+
+    // ========================================
+    // CONFIRM DELETE INQUIRY
+    // ========================================
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        // Only handle Delete operation
+
+        if (mode !== "delete") return;
+
+        feedback.textContent = "";
+
+        try {
+
+            // Read existing contacts
+
+            const contacts = getContacts();
+
+
+            // Check selected inquiry exists
+
+            if (!contacts.some(contact => contact.id === selectedId)) {
+
+                feedback.textContent = "Inquiry no longer exists.";
+
+                return;
+
+            }
+
+
+            // Remove selected inquiry
+
+            const updatedContacts = contacts.filter(
+
+                contact => contact.id !== selectedId
+
+            );
+
+
+            // Save remaining contacts
+
+            localStorage.setItem(
+
+                "contacts",
+
+                JSON.stringify(updatedContacts)
+
+            );
+
+
+            // Refresh dashboard and statistics
+
+            loadDashboard();
+
+
+            // Close popup
+
+            dialog.close();
+
+
+            // Show success notification
+
+            UI.notify("Inquiry deleted successfully.");
+
+        } catch (error) {
+
+            feedback.textContent = "Unable to delete inquiry.";
+
+            console.error(error);
+
+        }
+
+    });
+
+    // CONTACT INQUIRY MANAGEMENT COMPLETE
 
 
 

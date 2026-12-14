@@ -1219,6 +1219,7 @@ body.light-mode .status-replied {
 .inquiry-message-preview {
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     max-width: 240px;
@@ -1453,4 +1454,349 @@ body.light-mode .status-replied {
 
 [hidden] {
     display: none !important;
+}/* ========================================
+   CUSTOM DROPDOWN & RESPONSIVE TOOLBAR
+======================================== */
+
+.management-toolbar {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(140px, 180px)
+        minmax(140px, 180px);
+    align-items: start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* Search Input */
+
+.management-toolbar input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+
+/* Hide original select after initialization */
+
+.management-toolbar select[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   DROPDOWN CONTAINER
+======================================== */
+
+.df-dropdown {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid
+        color-mix(in srgb, currentColor 15%, transparent);
+
+    border-radius: 10px;
+
+    background: color-mix(
+        in srgb,
+        currentColor 4%,
+        transparent
+    );
+
+    color: inherit;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   DROPDOWN TRIGGER BUTTON
+======================================== */
+
+.df-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 11px 12px;
+
+    background: transparent;
+    border: none;
+    color: inherit;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+
+/* Selected option label */
+
+.df-dropdown-label {
+    flex: 1;
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* Dropdown icons */
+
+.df-dropdown-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+    color: #3b82f6;
+}
+
+.df-dropdown-icon svg,
+.df-dropdown-arrow svg,
+.df-dropdown-check svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+/* Chevron arrow */
+
+.df-dropdown-arrow {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    opacity: 0.7;
+
+    transition: transform 0.2s ease;
+}
+
+
+/* ========================================
+   OPEN STATE
+======================================== */
+
+.df-dropdown.is-open {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px #3b82f615;
+}
+
+.df-dropdown.is-open .df-dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* ========================================
+   DROPDOWN OPTIONS CONTAINER
+======================================== */
+
+.df-dropdown-menu {
+
+    /* Normal layout flow — no absolute positioning */
+
+    position: static;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 6px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid
+        color-mix(in srgb, currentColor 12%, transparent);
+
+    max-height: 280px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.df-dropdown-menu[hidden] {
+    display: none !important;
+}
+
+
+/* Menu heading */
+
+.df-dropdown-heading {
+    padding: 8px 7px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+
+    opacity: 0.6;
+}
+
+
+/* ========================================
+   INDIVIDUAL OPTION
+======================================== */
+
+.df-dropdown-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 10px 7px;
+
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+
+    color: inherit;
+
+    font: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+    text-align: left;
+
+    box-sizing: border-box;
+
+    transition: background 0.15s ease;
+}
+
+.df-dropdown-option-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.df-dropdown-option:hover {
+    background: #3b82f612;
+}
+
+.df-dropdown-option.is-selected {
+    background: #3b82f620;
+    font-weight: 600;
+}
+
+
+/* Selected option checkmark */
+
+.df-dropdown-check {
+    width: 14px;
+    height: 14px;
+
+    color: #3b82f6;
+
+    flex-shrink: 0;
+    visibility: hidden;
+}
+
+.df-dropdown-option.is-selected
+.df-dropdown-check {
+    visibility: visible;
+}
+
+
+/* ========================================
+   CRM STATUS INDICATORS
+======================================== */
+
+.df-status-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: #94a3b8;
+}
+
+
+/* Keyboard accessibility */
+
+.df-dropdown-trigger:focus-visible,
+.df-dropdown-option:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: -2px;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .management-toolbar {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .management-toolbar input {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .management-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .management-toolbar input,
+    .df-dropdown {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .df-dropdown-trigger {
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .df-dropdown-option {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .df-dropdown-arrow,
+    .df-dropdown-option {
+        transition: none;
+    }
+
 }
