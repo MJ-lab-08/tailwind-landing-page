@@ -311,6 +311,22 @@
 
                     </select>
 
+                    <!-- Services Sorting -->
+
+                    <select id="serviceSort" class="sorting-select" aria-label="Sort services">
+
+                        <option value="default">Default Order</option>
+
+                        <option value="name-asc">Name A-Z</option>
+
+                        <option value="name-desc">Name Z-A</option>
+
+                        <option value="newest">Newest First</option>
+
+                        <option value="oldest">Oldest First</option>
+
+                    </select>
+
                 </div>
 
 
@@ -410,6 +426,21 @@
                         <option value="Replied">Replied</option>
 
                         <option value="Resolved">Resolved</option>
+
+                    </select>
+                    <!-- Inquiry Sorting -->
+
+                    <select id="inquirySort" class="sorting-select">
+
+                        <option value="default">Default Order</option>
+
+                        <option value="name-asc">Name A-Z</option>
+
+                        <option value="name-desc">Name Z-A</option>
+
+                        <option value="newest">Newest First</option>
+
+                        <option value="oldest">Oldest First</option>
 
                     </select>
 
@@ -795,20 +826,25 @@
     <div id="managementToast" class="management-toast" role="status" hidden></div>
 
 
-<!-- Admin Authentication -->
-<script src="auth.js"></script>
+    <!-- Admin Authentication -->
+    <script src="auth.js"></script>
 
-<!-- Shared Services Storage -->
-<script src="../services.js"></script>
+    <!-- Shared Services Storage -->
+    <script src="../services.js"></script>
 
-<!-- Dashboard Core Functionality -->
-<script src="dashboard.js"></script>
+    <!-- Shared Sorting Function -->
+    <script src="sorting.js"></script>
 
-<!-- Services CRUD Management -->
-<script src="services-admin.js"></script>
+    <!-- Dashboard Core Functionality -->
+    <script src="dashboard.js"></script>
 
-<!-- Contact Inquiry Management -->
-<script src="inquiries.js"></script>
+    <!-- Services CRUD Management -->
+    <script src="services-admin.js"></script>
+
+    <!-- Contact Inquiry Management -->
+    <script src="inquiries.js"></script>
+
+    <script src="custom-dropdown.js"></script>
 
 </body>
 

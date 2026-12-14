@@ -519,8 +519,8 @@ window.ManagementUI = (() => {
             const matchesSearch =
 
                 `${service.title} ${service.description}`
-                .toLowerCase()
-                .includes(query);
+                    .toLowerCase()
+                    .includes(query);
 
             const matchesStatus =
 
@@ -531,6 +531,17 @@ window.ManagementUI = (() => {
             return matchesSearch && matchesStatus;
 
         });
+
+
+        // Apply services sorting
+
+        const sortValue = document.getElementById("serviceSort").value;
+
+        const sortedServices = sortRecords(
+            visible,
+            sortValue,
+            "title"
+        );
 
 
         // Clear old cards
@@ -560,7 +571,7 @@ window.ManagementUI = (() => {
 
             // Render service cards
 
-            visible.forEach(service => {
+            sortedServices.forEach(service => {
 
                 grid.appendChild(createCard(service));
 
@@ -574,7 +585,7 @@ window.ManagementUI = (() => {
         document.getElementById("serviceCount")
             .textContent =
 
-                `Showing ${visible.length} of ${services.length} services`;
+            `Showing ${visible.length} of ${services.length} services`;
 
     }
 
@@ -607,6 +618,13 @@ window.ManagementUI = (() => {
     search.addEventListener("input", refreshServices);
 
     filter.addEventListener("change", refreshServices);
+
+
+
+    // Sorting event listener
+
+    document.getElementById("serviceSort")
+        .addEventListener("change", refreshServices);
 
 
     // Detect LocalStorage changes
@@ -646,580 +664,580 @@ window.ManagementUI = (() => {
         });
 
     // ========================================
-// CREATE SERVICE POPUP
-// ========================================
+    // CREATE SERVICE POPUP
+    // ========================================
 
-const dialog = document.getElementById("serviceDialog");
+    const dialog = document.getElementById("serviceDialog");
 
-const form = document.getElementById("serviceForm");
+    const form = document.getElementById("serviceForm");
 
-const fields = document.getElementById("serviceFields");
+    const fields = document.getElementById("serviceFields");
 
-const title = document.getElementById("serviceTitle");
+    const title = document.getElementById("serviceTitle");
 
-const description = document.getElementById("serviceDescription");
+    const description = document.getElementById("serviceDescription");
 
-const status = document.getElementById("serviceStatus");
+    const status = document.getElementById("serviceStatus");
 
-const feedback = document.getElementById("serviceFeedback");
+    const feedback = document.getElementById("serviceFeedback");
 
-const saveButton = document.getElementById("saveService");
+    const saveButton = document.getElementById("saveService");
 
-const deleteText = document.getElementById("serviceDeleteText");
+    const deleteText = document.getElementById("serviceDeleteText");
 
-let mode = "create";
+    let mode = "create";
 
-let selectedId = null;
+    let selectedId = null;
 
 
-// Open Add Service Popup
+    // Open Add Service Popup
 
-addButton.addEventListener("click", () => {
+    addButton.addEventListener("click", () => {
 
-    mode = "create";
+        mode = "create";
 
-    selectedId = null;
+        selectedId = null;
 
-    form.reset();
+        form.reset();
 
-    feedback.textContent = "";
+        feedback.textContent = "";
 
-    fields.hidden = false;
+        fields.hidden = false;
 
-    deleteText.hidden = true;
+        deleteText.hidden = true;
 
-    saveButton.hidden = false;
+        saveButton.hidden = false;
 
-    saveButton.className = "primary-button";
+        saveButton.className = "primary-button";
 
-    saveButton.textContent = "Save Service";
+        saveButton.textContent = "Save Service";
 
-    title.disabled = false;
+        title.disabled = false;
 
-    description.disabled = false;
+        description.disabled = false;
 
-    status.disabled = false;
+        status.disabled = false;
 
-    document.getElementById("serviceModalTitle")
-        .textContent = "Add New Service";
+        document.getElementById("serviceModalTitle")
+            .textContent = "Add New Service";
 
-    dialog.showModal();
+        dialog.showModal();
 
-});
+    });
 
-// ========================================
-// SAVE NEW SERVICE
-// ========================================
+    // ========================================
+    // SAVE NEW SERVICE
+    // ========================================
 
-form.addEventListener("submit", event => {
+    form.addEventListener("submit", event => {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    if (mode !== "create") return;
+        if (mode !== "create") return;
 
-    // Get form values
+        // Get form values
 
-    const titleValue = title.value.trim();
+        const titleValue = title.value.trim();
 
-    const descriptionValue = description.value.trim();
+        const descriptionValue = description.value.trim();
 
-    const statusValue = status.value;
+        const statusValue = status.value;
 
 
-    // Validate title
+        // Validate title
 
-    if (titleValue.length < 3) {
+        if (titleValue.length < 3) {
 
-        feedback.textContent =
-            "Service title must contain at least 3 characters.";
-
-        return;
-
-    }
-
-
-    // Validate description
-
-    if (descriptionValue.length < 10) {
-
-        feedback.textContent =
-            "Description must contain at least 10 characters.";
-
-        return;
-
-    }
-
-    if (!["Published", "Draft"].includes(statusValue)) {
-
-        feedback.textContent = "Invalid publication status.";
-
-        return;
-
-    }
-
-
-    try {
-
-        // Read existing services
-
-        const services = ServicesStore.read() || [];
-
-
-        // Create new service object
-
-        const newService = {
-
-            id: crypto.randomUUID(),
-
-            title: titleValue,
-
-            description: descriptionValue,
-
-            status: statusValue,
-
-            visual: null,
-
-            createdAt: new Date().toISOString()
-
-        };
-
-
-        // Add new service
-
-        services.push(newService);
-
-
-        // Save into LocalStorage
-
-        ServicesStore.save(services);
-
-
-        // Refresh service cards
-
-        refreshServices();
-
-
-        // Close popup
-
-        dialog.close();
-
-
-        // Show success notification
-
-        UI.notify("Service added successfully.");
-
-    } catch (error) {
-
-        feedback.textContent =
-            "Unable to create service.";
-
-        console.error(error);
-
-    }
-
-});
-
-// ========================================
-// VIEW SERVICE
-// ========================================
-
-grid.addEventListener("click", event => {
-
-    // Find clicked action button
-
-    const button = event.target.closest(
-        "button[data-action][data-id]"
-    );
-
-    if (!button) return;
-
-    // Only handle View button
-
-    if (button.dataset.action !== "view") return;
-
-    // Get selected service ID
-
-    const id = button.dataset.id;
-
-    // Find selected service
-
-    const services = ServicesStore.read() || [];
-
-    const service = services.find(
-        item => item.id === id
-    );
-
-    if (!service) return;
-
-    mode = "view";
-
-    selectedId = id;
-
-    // Display service details
-
-    title.value = service.title;
-
-    description.value = service.description;
-
-    status.value = service.status;
-
-    // Disable editing
-
-    title.disabled = true;
-
-    description.disabled = true;
-
-    status.disabled = true;
-
-    // Reset popup appearance
-
-    fields.hidden = false;
-
-    deleteText.hidden = true;
-
-    feedback.textContent = "";
-
-    saveButton.hidden = true;
-
-    document.getElementById("serviceModalTitle")
-        .textContent = "Service Details";
-
-    // Open popup
-
-    dialog.showModal();
-
-});
-
-// ========================================
-// OPEN EDIT SERVICE POPUP
-// ========================================
-
-grid.addEventListener("click", event => {
-
-    const button = event.target.closest(
-        "button[data-action][data-id]"
-    );
-
-    if (!button) return;
-
-    // Only handle Edit button
-
-    if (button.dataset.action !== "edit") return;
-
-    // Find selected service
-
-    const services = ServicesStore.read() || [];
-
-    const service = services.find(
-        item => item.id === button.dataset.id
-    );
-
-    if (!service) return;
-
-    mode = "edit";
-
-    selectedId = service.id;
-
-    // Fill existing service details
-
-    title.value = service.title;
-
-    description.value = service.description;
-
-    status.value = service.status;
-
-    // Enable editing
-
-    title.disabled = false;
-
-    description.disabled = false;
-
-    status.disabled = false;
-
-    // Reset popup appearance
-
-    fields.hidden = false;
-
-    deleteText.hidden = true;
-
-    feedback.textContent = "";
-
-    saveButton.hidden = false;
-
-    saveButton.className = "primary-button";
-
-    saveButton.textContent = "Save Changes";
-
-    document.getElementById("serviceModalTitle")
-        .textContent = "Edit Service";
-
-    // Open popup
-
-    dialog.showModal();
-
-});
-
-// ========================================
-// SAVE UPDATED SERVICE
-// ========================================
-
-form.addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    // Only handle Edit operation
-
-    if (mode !== "edit") return;
-
-    feedback.textContent = "";
-
-    // Get updated values
-
-    const titleValue = title.value.trim();
-
-    const descriptionValue = description.value.trim();
-
-    const statusValue = status.value;
-
-
-    // Validate updated values
-
-    if (titleValue.length < 3) {
-
-        feedback.textContent = "Enter a valid service title.";
-
-        return;
-
-    }
-
-    if (descriptionValue.length < 10) {
-
-        feedback.textContent = "Description must contain at least 10 characters.";
-
-        return;
-
-    }
-
-    if (!["Published", "Draft"].includes(statusValue)) {
-
-        feedback.textContent = "Invalid publication status.";
-
-        return;
-
-    }
-
-
-    try {
-
-        // Read existing services
-
-        const services = ServicesStore.read() || [];
-
-        // Check that the selected service still exists
-
-        if (!services.some(service => service.id === selectedId)) {
-
-            feedback.textContent = "Service no longer exists.";
+            feedback.textContent =
+                "Service title must contain at least 3 characters.";
 
             return;
 
         }
 
 
-        // Update selected service
+        // Validate description
 
-        const updatedServices = services.map(service => {
+        if (descriptionValue.length < 10) {
 
-            if (service.id === selectedId) {
+            feedback.textContent =
+                "Description must contain at least 10 characters.";
 
-                return {
+            return;
 
-                    ...service,
+        }
 
-                    title: titleValue,
+        if (!["Published", "Draft"].includes(statusValue)) {
 
-                    description: descriptionValue,
+            feedback.textContent = "Invalid publication status.";
 
-                    status: statusValue,
+            return;
 
-                    updatedAt: new Date().toISOString()
+        }
 
-                };
+
+        try {
+
+            // Read existing services
+
+            const services = ServicesStore.read() || [];
+
+
+            // Create new service object
+
+            const newService = {
+
+                id: crypto.randomUUID(),
+
+                title: titleValue,
+
+                description: descriptionValue,
+
+                status: statusValue,
+
+                visual: null,
+
+                createdAt: new Date().toISOString()
+
+            };
+
+
+            // Add new service
+
+            services.push(newService);
+
+
+            // Save into LocalStorage
+
+            ServicesStore.save(services);
+
+
+            // Refresh service cards
+
+            refreshServices();
+
+
+            // Close popup
+
+            dialog.close();
+
+
+            // Show success notification
+
+            UI.notify("Service added successfully.");
+
+        } catch (error) {
+
+            feedback.textContent =
+                "Unable to create service.";
+
+            console.error(error);
+
+        }
+
+    });
+
+    // ========================================
+    // VIEW SERVICE
+    // ========================================
+
+    grid.addEventListener("click", event => {
+
+        // Find clicked action button
+
+        const button = event.target.closest(
+            "button[data-action][data-id]"
+        );
+
+        if (!button) return;
+
+        // Only handle View button
+
+        if (button.dataset.action !== "view") return;
+
+        // Get selected service ID
+
+        const id = button.dataset.id;
+
+        // Find selected service
+
+        const services = ServicesStore.read() || [];
+
+        const service = services.find(
+            item => item.id === id
+        );
+
+        if (!service) return;
+
+        mode = "view";
+
+        selectedId = id;
+
+        // Display service details
+
+        title.value = service.title;
+
+        description.value = service.description;
+
+        status.value = service.status;
+
+        // Disable editing
+
+        title.disabled = true;
+
+        description.disabled = true;
+
+        status.disabled = true;
+
+        // Reset popup appearance
+
+        fields.hidden = false;
+
+        deleteText.hidden = true;
+
+        feedback.textContent = "";
+
+        saveButton.hidden = true;
+
+        document.getElementById("serviceModalTitle")
+            .textContent = "Service Details";
+
+        // Open popup
+
+        dialog.showModal();
+
+    });
+
+    // ========================================
+    // OPEN EDIT SERVICE POPUP
+    // ========================================
+
+    grid.addEventListener("click", event => {
+
+        const button = event.target.closest(
+            "button[data-action][data-id]"
+        );
+
+        if (!button) return;
+
+        // Only handle Edit button
+
+        if (button.dataset.action !== "edit") return;
+
+        // Find selected service
+
+        const services = ServicesStore.read() || [];
+
+        const service = services.find(
+            item => item.id === button.dataset.id
+        );
+
+        if (!service) return;
+
+        mode = "edit";
+
+        selectedId = service.id;
+
+        // Fill existing service details
+
+        title.value = service.title;
+
+        description.value = service.description;
+
+        status.value = service.status;
+
+        // Enable editing
+
+        title.disabled = false;
+
+        description.disabled = false;
+
+        status.disabled = false;
+
+        // Reset popup appearance
+
+        fields.hidden = false;
+
+        deleteText.hidden = true;
+
+        feedback.textContent = "";
+
+        saveButton.hidden = false;
+
+        saveButton.className = "primary-button";
+
+        saveButton.textContent = "Save Changes";
+
+        document.getElementById("serviceModalTitle")
+            .textContent = "Edit Service";
+
+        // Open popup
+
+        dialog.showModal();
+
+    });
+
+    // ========================================
+    // SAVE UPDATED SERVICE
+    // ========================================
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        // Only handle Edit operation
+
+        if (mode !== "edit") return;
+
+        feedback.textContent = "";
+
+        // Get updated values
+
+        const titleValue = title.value.trim();
+
+        const descriptionValue = description.value.trim();
+
+        const statusValue = status.value;
+
+
+        // Validate updated values
+
+        if (titleValue.length < 3) {
+
+            feedback.textContent = "Enter a valid service title.";
+
+            return;
+
+        }
+
+        if (descriptionValue.length < 10) {
+
+            feedback.textContent = "Description must contain at least 10 characters.";
+
+            return;
+
+        }
+
+        if (!["Published", "Draft"].includes(statusValue)) {
+
+            feedback.textContent = "Invalid publication status.";
+
+            return;
+
+        }
+
+
+        try {
+
+            // Read existing services
+
+            const services = ServicesStore.read() || [];
+
+            // Check that the selected service still exists
+
+            if (!services.some(service => service.id === selectedId)) {
+
+                feedback.textContent = "Service no longer exists.";
+
+                return;
 
             }
 
-            return service;
 
-        });
+            // Update selected service
 
+            const updatedServices = services.map(service => {
 
-        // Save updated records
+                if (service.id === selectedId) {
 
-        ServicesStore.save(updatedServices);
+                    return {
 
-        // Refresh dashboard
+                        ...service,
 
-        refreshServices();
+                        title: titleValue,
 
-        // Close popup
+                        description: descriptionValue,
 
-        dialog.close();
+                        status: statusValue,
 
-        // Success notification
+                        updatedAt: new Date().toISOString()
 
-        UI.notify("Service updated successfully.");
+                    };
 
-    } catch (error) {
+                }
 
-        feedback.textContent = "Unable to update service.";
+                return service;
 
-        console.error(error);
-
-    }
-
-});
-
-// ========================================
-// OPEN DELETE SERVICE POPUP
-// ========================================
-
-grid.addEventListener("click", event => {
-
-    const button = event.target.closest(
-        "button[data-action][data-id]"
-    );
-
-    if (!button) return;
-
-    // Only handle Delete button
-
-    if (button.dataset.action !== "delete") return;
-
-    // Find selected service
-
-    const services = ServicesStore.read() || [];
-
-    const service = services.find(
-        item => item.id === button.dataset.id
-    );
-
-    if (!service) return;
-
-    mode = "delete";
-
-    selectedId = service.id;
-
-    // Hide normal form fields
-
-    fields.hidden = true;
-
-    title.disabled = true;
-
-    description.disabled = true;
-
-    status.disabled = true;
-
-    // Show delete confirmation
-
-    deleteText.hidden = false;
-
-    deleteText.textContent =
-        `Are you sure you want to delete "${service.title}"? This service will also be removed from the public website.`;
-
-    // Reset feedback
-
-    feedback.textContent = "";
-
-    // Change Save button to Delete button
-
-    saveButton.hidden = false;
-
-    saveButton.className = "danger-button";
-
-    saveButton.textContent = "Delete Service";
-
-    document.getElementById("serviceModalTitle")
-        .textContent = "Delete Service";
-
-    // Open popup
-
-    dialog.showModal();
-
-    dialog.querySelector(
-        ".modal-actions .secondary-button"
-    ).focus();
-
-});
-
-// ========================================
-// CONFIRM DELETE SERVICE
-// ========================================
-
-form.addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    // Only handle Delete operation
-
-    if (mode !== "delete") return;
-
-    try {
-
-        // Read existing services
-
-        const services = ServicesStore.read() || [];
+            });
 
 
-        // Check selected service exists
+            // Save updated records
 
-        if (!services.some(service => service.id === selectedId)) {
+            ServicesStore.save(updatedServices);
 
-            feedback.textContent = "Service no longer exists.";
+            // Refresh dashboard
 
-            return;
+            refreshServices();
+
+            // Close popup
+
+            dialog.close();
+
+            // Success notification
+
+            UI.notify("Service updated successfully.");
+
+        } catch (error) {
+
+            feedback.textContent = "Unable to update service.";
+
+            console.error(error);
 
         }
 
+    });
 
-        // Remove selected service
+    // ========================================
+    // OPEN DELETE SERVICE POPUP
+    // ========================================
 
-        const updatedServices = services.filter(
+    grid.addEventListener("click", event => {
 
-            service => service.id !== selectedId
-
+        const button = event.target.closest(
+            "button[data-action][data-id]"
         );
 
+        if (!button) return;
 
-        // Save remaining services
+        // Only handle Delete button
 
-        ServicesStore.save(updatedServices);
+        if (button.dataset.action !== "delete") return;
+
+        // Find selected service
+
+        const services = ServicesStore.read() || [];
+
+        const service = services.find(
+            item => item.id === button.dataset.id
+        );
+
+        if (!service) return;
+
+        mode = "delete";
+
+        selectedId = service.id;
+
+        // Hide normal form fields
+
+        fields.hidden = true;
+
+        title.disabled = true;
+
+        description.disabled = true;
+
+        status.disabled = true;
+
+        // Show delete confirmation
+
+        deleteText.hidden = false;
+
+        deleteText.textContent =
+            `Are you sure you want to delete "${service.title}"? This service will also be removed from the public website.`;
+
+        // Reset feedback
+
+        feedback.textContent = "";
+
+        // Change Save button to Delete button
+
+        saveButton.hidden = false;
+
+        saveButton.className = "danger-button";
+
+        saveButton.textContent = "Delete Service";
+
+        document.getElementById("serviceModalTitle")
+            .textContent = "Delete Service";
+
+        // Open popup
+
+        dialog.showModal();
+
+        dialog.querySelector(
+            ".modal-actions .secondary-button"
+        ).focus();
+
+    });
+
+    // ========================================
+    // CONFIRM DELETE SERVICE
+    // ========================================
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        // Only handle Delete operation
+
+        if (mode !== "delete") return;
+
+        try {
+
+            // Read existing services
+
+            const services = ServicesStore.read() || [];
 
 
-        // Refresh dashboard
+            // Check selected service exists
 
-        refreshServices();
+            if (!services.some(service => service.id === selectedId)) {
+
+                feedback.textContent = "Service no longer exists.";
+
+                return;
+
+            }
 
 
-        // Close popup
+            // Remove selected service
 
-        dialog.close();
+            const updatedServices = services.filter(
+
+                service => service.id !== selectedId
+
+            );
 
 
-        // Show success notification
+            // Save remaining services
 
-        UI.notify("Service deleted successfully.");
+            ServicesStore.save(updatedServices);
 
-    } catch (error) {
 
-        feedback.textContent = "Unable to delete service.";
+            // Refresh dashboard
 
-        console.error(error);
+            refreshServices();
 
-    }
 
-});
+            // Close popup
 
-// SERVICES CRUD COMPLETE
+            dialog.close();
+
+
+            // Show success notification
+
+            UI.notify("Service deleted successfully.");
+
+        } catch (error) {
+
+            feedback.textContent = "Unable to delete service.";
+
+            console.error(error);
+
+        }
+
+    });
+
+    // SERVICES CRUD COMPLETE
 
 })();
 
