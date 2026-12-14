@@ -399,3 +399,94 @@ header nav a.active-nav {
     }
 
 }
+
+/* ========================================
+   DYNAMIC SERVICE CARDS
+======================================== */
+
+.managed-service-card {
+    min-height: 370px;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid #3b82f640;
+    background: linear-gradient(
+        135deg, #142a53, #0d1933, #070e20
+    );
+    transition: transform .4s, border-color .4s;
+}
+
+/* Card hover animation */
+
+.managed-service-card:hover {
+    transform: translateY(-8px);
+    border-color: #22d3ee;
+}
+
+/* Service visual */
+
+.managed-service-visual {
+    flex: 1;
+    min-height: 210px;
+    display: grid;
+    place-items: center;
+}
+
+.managed-service-visual span {
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 24px;
+    font-size: 50px;
+    color: #67e8f9;
+    background: #3b82f620;
+    border: 1px solid #38bdf850;
+    box-shadow: 0 0 55px #2563eb40;
+}
+
+/* Service title */
+
+.managed-service-card h3 {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 15px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Service description */
+
+.managed-service-card p {
+    color: #94a3b8;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Light mode */
+
+body.light-mode .managed-service-card {
+    background: white;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .managed-service-card h3 {
+    color: #0f172a;
+}
+
+body.light-mode .managed-service-card p {
+    color: #475569;
+}
+
+body.light-mode .managed-service-visual span {
+    color: #2563eb;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .managed-service-card {
+        transition: none;
+    }
+}

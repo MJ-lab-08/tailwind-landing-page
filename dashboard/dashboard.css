@@ -789,3 +789,668 @@ tbody tr:hover {
     }
 
 }
+
+
+/* ========================================
+   MANAGEMENT MODULE HEADINGS
+======================================== */
+
+.module-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.module-heading h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    letter-spacing: -0.6px;
+}
+
+.module-heading p:not(.eyebrow) {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   SEARCH AND FILTER TOOLBAR
+======================================== */
+
+.management-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.management-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.management-toolbar input,
+.management-toolbar select,
+.profile-field select,
+.profile-field textarea {
+    padding: 12px 14px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.management-toolbar input:focus,
+.management-toolbar select:focus,
+.profile-field select:focus,
+.profile-field textarea:focus {
+    border-color: var(--primary);
+}
+
+.management-count,
+.management-hint {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.management-count {
+    margin-top: 22px;
+}
+
+
+/* ========================================
+   SERVICES CATALOGUE
+======================================== */
+
+.service-catalogue {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    transition: transform .3s, border-color .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+
+/* Service Card Visual */
+
+.service-visual {
+    position: relative;
+    height: 170px;
+    display: grid;
+    place-items: center;
+    background-color: #0b1e3b;
+
+    background-image:
+        linear-gradient(#3b82f615 1px, transparent 1px),
+        linear-gradient(90deg, #3b82f615 1px, transparent 1px),
+        radial-gradient(circle, #2563eb40, transparent 70%);
+
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+    border-bottom: 1px solid var(--border);
+}
+
+.service-symbol {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border: 1px solid #38bdf870;
+    border-radius: 22px;
+    background: #2563eb25;
+    box-shadow: 0 0 40px #2563eb35;
+    color: #67e8f9;
+}
+
+.service-symbol svg {
+    width: 38px;
+    height: 38px;
+}
+
+
+/* Service Card Content */
+
+.service-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+    padding: 22px;
+}
+
+.service-card-content h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.service-card-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* Service Card Footer */
+
+.service-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* Light Mode */
+
+body.light-mode .service-visual {
+    background-color: #eff6ff;
+}
+
+body.light-mode .service-symbol {
+    color: #2563eb;
+}
+
+/* ========================================
+   STATUS LABELS
+======================================== */
+
+.management-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* Small status indicator dot */
+
+.management-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Published and Resolved */
+
+.status-published,
+.status-resolved {
+    color: #34d399;
+    background: #10b98118;
+}
+
+/* New Inquiry */
+
+.status-new {
+    color: #60a5fa;
+    background: #3b82f620;
+}
+
+/* Pending Inquiry */
+
+.status-pending {
+    color: #fbbf24;
+    background: #f59e0b18;
+}
+
+/* Replied Inquiry */
+
+.status-replied {
+    color: #22d3ee;
+    background: #06b6d418;
+}
+
+/* Draft Service */
+
+.status-draft {
+    color: var(--muted);
+    background: #94a3b818;
+}
+
+
+/* ========================================
+   LIGHT MODE STATUS COLORS
+======================================== */
+
+body.light-mode .status-published,
+body.light-mode .status-resolved {
+    color: #047857;
+}
+
+body.light-mode .status-new {
+    color: #1d4ed8;
+}
+
+body.light-mode .status-pending {
+    color: #92400e;
+}
+
+body.light-mode .status-replied {
+    color: #0e7490;
+}
+
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.management-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.management-action {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--primary);
+    cursor: pointer;
+    transition: background .3s, transform .3s;
+}
+
+/* SVG Icon Size */
+
+.management-action svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Hover Animation */
+
+.management-action:hover {
+    background: var(--active-bg);
+    transform: translateY(-2px);
+}
+
+/* View Button */
+
+.management-action[data-action="view"] {
+    color: var(--cyan);
+}
+
+/* Delete Button */
+
+.management-action[data-action="delete"] {
+    color: #ef4444;
+}
+
+.management-action[data-action="delete"]:hover {
+    background: #ef444420;
+}
+
+
+/* ========================================
+   INQUIRY STATISTICS CARDS
+======================================== */
+
+.inquiry-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.inquiry-stats .stat-card {
+    border-radius: 14px;
+}
+
+/* Individual status colors */
+
+#inquiryNew {
+    color: var(--primary);
+}
+
+#inquiryPending {
+    color: #d97706;
+}
+
+#inquiryReplied {
+    color: var(--cyan);
+}
+
+#inquiryResolved {
+    color: #10b981;
+}
+
+
+/* ========================================
+   INQUIRY TABLE
+======================================== */
+
+.inquiry-table {
+    width: 100%;
+    min-width: 850px;
+}
+
+.inquiry-table td {
+    vertical-align: middle;
+}
+
+.inquiry-table td:last-child {
+    min-width: 140px;
+}
+
+
+/* ========================================
+   CUSTOMER INFORMATION
+======================================== */
+
+.customer-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Customer Avatar */
+
+.customer-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #3b82f620;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Customer Name and Email */
+
+.customer-info {
+    min-width: 0;
+}
+
+.customer-info strong,
+.customer-info small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.customer-info small {
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   CUSTOMER MESSAGE PREVIEW
+======================================== */
+
+.inquiry-message-preview {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 240px;
+    line-height: 1.6;
+}
+
+
+/* Table Row Hover */
+
+.inquiry-table tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+
+/* Empty Table State */
+
+.inquiry-table .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   MANAGEMENT POPUP MODALS
+======================================== */
+
+.management-dialog {
+    max-width: 520px;
+}
+
+.profile-field select,
+.profile-field textarea {
+    width: 100%;
+}
+
+.profile-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Read-only customer information */
+
+.profile-field textarea[readonly] {
+    color: var(--muted);
+}
+
+/* Popup Opening Animation */
+
+.management-dialog[open] {
+    animation: managementPopup .25s ease-out;
+}
+
+@keyframes managementPopup {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ========================================
+   DELETE CONFIRMATION
+======================================== */
+
+.delete-confirmation {
+    background: #ef444410;
+    border: 1px solid #ef444440;
+    border-radius: 10px;
+    padding: 18px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.danger-button {
+    padding: 12px 18px;
+    color: white;
+    background: #dc2626;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .3s;
+}
+
+.danger-button:hover {
+    background: #b91c1c;
+}
+
+
+/* ========================================
+   SUCCESS AND ERROR NOTIFICATIONS
+======================================== */
+
+.management-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: calc(100% - 48px);
+    background: var(--surface);
+    color: var(--text);
+    padding: 16px 22px;
+    border: 1px solid var(--border);
+    border-left: 4px solid #10b981;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px var(--shadow);
+    z-index: 250;
+}
+
+.management-toast.error {
+    border-left-color: #ef4444;
+}
+
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.catalogue-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 50px 15px;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .inquiry-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    /* Single column service cards */
+
+    .service-catalogue {
+        grid-template-columns: 1fr;
+    }
+
+    /* Stack search and filter */
+
+    .management-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .management-toolbar input,
+    .management-toolbar select {
+        width: 100%;
+    }
+
+    /* Full width Add Service button */
+
+    .module-heading > button {
+        width: 100%;
+    }
+
+    .service-visual {
+        height: 150px;
+    }
+
+    .service-card-content {
+        padding: 18px;
+    }
+
+    .inquiry-stats {
+        gap: 12px;
+    }
+
+    .inquiry-stats .stat-card {
+        padding: 16px;
+    }
+
+    /* Mobile Popup */
+
+    .management-dialog {
+        width: calc(100% - 24px);
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
+
+    /* Mobile Notification */
+
+    .management-toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        max-width: none;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .management-dialog[open] {
+        animation: none;
+    }
+
+    .service-card,
+    .management-action {
+        transition: none;
+    }
+
+}
+
+
+/* Hide inactive modules and elements */
+
+[hidden] {
+    display: none !important;
+}
