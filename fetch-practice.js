@@ -21,6 +21,13 @@ async function getUsers() {
         // Convert response into JSON
         const users = await response.json();
 
+        if (!users.length) {
+            usersContainer.textContent = "No users found.";
+            return;
+        }
+
+
+
         console.log(users);
 
         // Display users
@@ -30,11 +37,14 @@ async function getUsers() {
 
             const card = document.createElement("div");
 
+            card.className = "user-card";
+
             card.innerHTML = `
-                <h3>${user.name}</h3>
-                <p>${user.email}</p>
-                <p>${user.phone}</p>
-            `;
+    <h3>${user.name}</h3>
+    <p><strong>Email:</strong> ${user.email}</p>
+    <p><strong>Phone:</strong> ${user.phone}</p>
+    <p><strong>City:</strong> ${user.address.city}</p>
+`;
 
             usersContainer.appendChild(card);
 
